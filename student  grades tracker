@@ -1,0 +1,76 @@
+def display_menu(self):
+        print("\nStudent Grade Tracker Menu:")
+        print("1. Add Student")
+        print("2. Add Grade")
+        print("3. View Grades")
+        print("4. Calculate Average Grade")
+        print("5. Exit")
+
+def add_student(self):
+        student_name = input("Enter student name: ")
+        if student_name not in self.students:
+            self.students[student_name] = []
+            print(f"Student '{student_name}' added successfully!")
+        else:
+            print("Student already exists.")
+
+def add_grade(self):
+        student_name = input("Enter student name: ")
+        if student_name in self.students:
+            try:
+                grade = float(input("Enter grade: "))
+                self.students[student_name].append(grade)
+                print(f"Grade added for '{student_name}' successfully!")
+            except ValueError:
+                print("Error: Invalid input. Please enter a number.")
+        else:
+            print("Student does not exist.")
+
+def view_grades(self):
+        student_name = input("Enter student name: ")
+        if student_name in self.students:
+            grades = self.students[student_name]
+            if grades:
+                print(f"Grades for '{student_name}':")
+                for i, grade in enumerate(grades, start=1):print(f"{i}. {grade}")
+            else:
+                print("No grades added yet.")
+        else:
+            print("Student does not exist.")
+
+def calculate_average_grade(self):
+        student_name = input("Enter student name: ")
+        if student_name in self.students:
+            grades = self.students[student_name]
+            if grades:
+                average_grade = sum(grades) / len(grades)
+                print(f"Average grade for '{student_name}': {average_grade:.2f}")
+            else:
+                print("No grades added yet.")
+        else:
+            print("Student does not exist.")
+
+def run(self):
+        while True:
+            self.display_menu()
+            choice = input("Enter your choice: ")
+            if choice == "1":
+                self.add_student()
+            elif choice == "2":
+                self.add_grade()
+                
+            elif choice == "3":
+                self.view_grades()
+            elif choice == "4":
+                self.calculate_average_grade()
+            elif choice == "5":
+                print("Goodbye!")
+                break
+            else:
+                print("Invalid choice. Please try again.")
+
+def main():
+    tracker =StudentGradeTracker()
+    tracker.run()
+
+if =__name__= "_main_":main()
